@@ -18,13 +18,16 @@ use Jeffpereira\RealEstate\Http\Requests\Property\UpdatePropertyRequest;
 
 class PropertyController extends Controller
 {
+    const AMOUNT_PAGINATE_DEFAULT = 20;
     /**
      * Display a listing of the resource.
      *
+     * @param  Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function index(): JsonResource
+    public function index(Request $request): JsonResource
     {
+
         return new PropertyCollection(Property::orderBy('code', "desc")->get());
     }
 

@@ -34,6 +34,7 @@ class AppSettingTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group app-setting
      * @group store
      * @group store-app-setting
@@ -54,6 +55,7 @@ class AppSettingTest extends TestCase
     }
     /**
      * @test
+     * @group feature
      * @group app-setting
      * @group store
      */
@@ -76,6 +78,7 @@ class AppSettingTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group app-setting
      * @group destroy
      * @group now
@@ -103,6 +106,7 @@ class AppSettingTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group app-setting
      * @group validation
      */

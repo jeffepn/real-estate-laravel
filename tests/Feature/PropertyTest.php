@@ -24,6 +24,7 @@ class PropertyTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group property
      * @group property-index
      * @group index
@@ -58,6 +59,7 @@ class PropertyTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group property
      * @group property-show
      * @group show
@@ -118,6 +120,7 @@ class PropertyTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group property
      * @group property-store
      * @group store
@@ -209,6 +212,7 @@ class PropertyTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group property
      * @group property-update
      * @group update
@@ -286,6 +290,7 @@ class PropertyTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group property
      * @group property-destroy
      * @group destroy
@@ -301,6 +306,7 @@ class PropertyTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group property
      * @group property-validation
      * @group validation

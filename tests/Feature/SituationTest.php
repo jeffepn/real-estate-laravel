@@ -21,6 +21,7 @@ class SituationTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group situation
      * @group situation-index
      */
@@ -41,6 +42,7 @@ class SituationTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group situation
      * @group situation-show
      */
@@ -65,6 +67,7 @@ class SituationTest extends TestCase
     }
     /**
      * @test
+     * @group feature
      * @group situation
      * @group situation-store
      */
@@ -83,6 +86,7 @@ class SituationTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group situation
      * @group situation-update
      */
@@ -96,6 +100,7 @@ class SituationTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group situation
      * @group situation-destroy
      */
@@ -110,6 +115,7 @@ class SituationTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group situation
      * @group situation-destroy
      * @group situation-destroy-error
@@ -127,6 +133,7 @@ class SituationTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group situation
      * @group situation-validation
      */

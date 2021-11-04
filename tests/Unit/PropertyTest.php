@@ -19,6 +19,7 @@ class PropertyTest extends TestCase
 
     /**
      * @test
+     * @group unit
      */
     public function a_slug_must_be_unique()
     {
@@ -32,7 +33,11 @@ class PropertyTest extends TestCase
         $this->assertEquals('23000', $codeException);
     }
 
-    public function test_format_generate_slug_based_in_context()
+    /**
+     * @test
+     * @group unit
+     */
+    public function format_generate_slug_based_in_context()
     {
         $address = $this->createAddress();
         $business = factory(Business::class)->create();

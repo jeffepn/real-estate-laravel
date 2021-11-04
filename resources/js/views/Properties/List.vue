@@ -150,13 +150,16 @@ export default {
       if (this.searchIsEmpty) {
         return this.originalProperties;
       }
-
+      console.log(this.originalProperties);
       const result = this.originalProperties.filter(
         (item) =>
           //   item.business.name.search(
           //     new RegExp(this.search.replaceAll(" ", ".*"), "i"),
           //   ) !== -1 ||
           item.type.name.search(
+            new RegExp(this.search.replaceAll(" ", ".*"), "i"),
+          ) !== -1 ||
+          item.code.search(
             new RegExp(this.search.replaceAll(" ", ".*"), "i"),
           ) !== -1 ||
           item.sub_type.name.search(

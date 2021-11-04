@@ -2,19 +2,21 @@
 
 namespace Jeffpereira\RealEstate\Models\Property;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 use Jeffpereira\RealEstate\Models\Traits\AbstractAddress;
+use Jeffpereira\RealEstate\Models\Traits\Property\SearchPropery;
 use Jeffpereira\RealEstate\Models\Traits\SetSlug;
 use Jeffpereira\RealEstate\Models\Traits\UsesUuid;
 use JPAddress\Models\Address\Address;
 
 class Property extends Model
 {
-    use UsesUuid, SetSlug, AbstractAddress;
+    use UsesUuid, SetSlug, AbstractAddress, SearchPropery;
 
     protected $guarded = [];
 

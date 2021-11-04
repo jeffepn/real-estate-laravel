@@ -18,6 +18,7 @@ class SubTypeTest extends TestCase
 
     /**
      * @test
+     * @group feature
      */
     public function verify_format_return_index()
     {
@@ -33,6 +34,7 @@ class SubTypeTest extends TestCase
 
     /**
      * @test
+     * @group feature
      */
     public function verify_format_return_show()
     {
@@ -58,6 +60,7 @@ class SubTypeTest extends TestCase
     }
     /**
      * @test
+     * @group feature
      */
     public function store_with_success()
     {
@@ -71,6 +74,7 @@ class SubTypeTest extends TestCase
 
     /**
      * @test
+     * @group feature
      */
     public function update_with_success()
     {
@@ -83,6 +87,7 @@ class SubTypeTest extends TestCase
 
     /**
      * @test
+     * @group feature
      */
     public function destroy_with_success()
     {
@@ -94,6 +99,7 @@ class SubTypeTest extends TestCase
     }
     /**
      * @test
+     * @group feature
      */
     public function dont_destroy_type_with_one_or_more_property()
     {
@@ -108,6 +114,7 @@ class SubTypeTest extends TestCase
 
     /**
      * @test
+     * @group feature
      */
     public function validate_data_request()
     {

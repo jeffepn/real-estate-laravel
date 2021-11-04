@@ -20,6 +20,7 @@ class TypeTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group type
      * @group type-show
      */
@@ -35,6 +36,7 @@ class TypeTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group type
      */
     public function verify_format_return_show()
@@ -58,6 +60,7 @@ class TypeTest extends TestCase
     }
     /**
      * @test
+     * @group feature
      * @group type
      */
     public function store_with_success()
@@ -73,6 +76,7 @@ class TypeTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group type
      */
     public function update_with_success()
@@ -85,6 +89,7 @@ class TypeTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group type
      */
     public function destroy_with_success()
@@ -98,6 +103,7 @@ class TypeTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group type
      */
     public function dont_destroy_type_with_one_or_more_sub_type()
@@ -113,6 +119,7 @@ class TypeTest extends TestCase
 
     /**
      * @test
+     * @group feature
      * @group type
      */
     public function validate_name_request()
