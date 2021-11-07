@@ -2,6 +2,7 @@
 
 namespace Jeffpereira\RealEstate\Models\Property;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
@@ -31,5 +32,9 @@ class Type extends Model
     protected function generateSlug()
     {
         return Str::slug($this->name);
+    }
+    public function scopeSearch(Builder $query, string $search)
+    {
+        return $query->whereRaw("MATCH(name) AGAINST('$search')");
     }
 }

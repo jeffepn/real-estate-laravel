@@ -63,6 +63,7 @@ class TestCase extends \Orchestra\Testbench\TestCase
             'strict'      => true,
             'engine'      => env('DB_ENGINE', null),
         ]);
+        $app['config']->set('app.faker_locale', 'pt_BR');
         parent::getEnvironmentSetUp($app);
     }
 

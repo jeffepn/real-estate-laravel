@@ -19,8 +19,10 @@ class PropertyService
         $properties = Property::query();
 
         if (Arr::has($this->paramsSearch, self::KEY_SEARCH)) {
-            $properties->search($this->paramsSearch[self::KEY_SEARCH])
-                ->select('properties.id', 'properties.*');
+            $properties
+                ->selectRaw("*,MATCH(sub_types.name)AGAINST('" . $this->paramsSearch[self::KEY_SEARCH] . "')")
+                ->select('properties.id', 'properties.*')
+                ->search($this->paramsSearch[self::KEY_SEARCH]);
         }
 
 

@@ -9,6 +9,7 @@ use Jeffpereira\RealEstate\Models\Property\SubType;
 use Jeffpereira\RealEstate\Models\Property\Type;
 use Jeffpereira\RealEstate\Services\Property\PropertyService;
 use Jeffpereira\RealEstate\Tests\TestCase;
+use Illuminate\Support\Str;
 
 class PropertyServiceTest extends TestCase
 {
@@ -29,24 +30,62 @@ class PropertyServiceTest extends TestCase
      * @group feature
      * @group service
      * @group service-property
-     * @group now
      */
     public function searchWithSuccess()
     {
-        $type = factory(Type::class)->create(['name' => "type one"]);
-        $subType = factory(SubType::class)->create(['name' => "subtype one"]);
-        $propertiesCreateToSearch = factory(Property::class, 5)
+        $type = factory(Type::class)->create(['name' => "outro caso"]);
+        $subType = factory(SubType::class)->create(['name' => "um exemplo especifico"]);
+
+        $propertiesCreateWithType = factory(Property::class, rand(2, 4))
+            ->create([
+                'sub_type_id' => factory(SubType::class)->create(['type_id' => $type->id])->id
+            ]);
+
+        $propertiesCreateWithSubType = factory(Property::class, rand(2, 4))
             ->create(['sub_type_id' => $subType->id]);
-        factory(Property::class, 5)->create();
-        $this->assertEquals(
-            $propertiesCreateToSearch
-                ->pluck('id')
-                ->toArray(),
+
+        $propertiesCreateWithTypeAndSubType = factory(Property::class, rand(2, 4))
+            ->create([
+                'sub_type_id' => factory(SubType::class)
+                    ->create([
+                        'type_id' => $type->id, 'name' => 'será que acha'
+                    ])->id
+            ]);
+
+        // Test with string in Type
+        // $this->assertEqualsCanonicalizing(
+        //     array_merge(
+        //         $propertiesCreateWithType->pluck('id')->toArray(),
+        //         $propertiesCreateWithTypeAndSubType->pluck('id')->toArray(),
+        //     ),
+        //     $this->propertyService
+        //         ->setParamsSearch(['search' => 'caso'])
+        //         ->search()
+        //         ->pluck('id')
+        //         ->toArray()
+        // );
+        // // Test with string in Type
+        $this->assertEqualsCanonicalizing(
+            $propertiesCreateWithSubType->pluck('id')->toArray(),
             $this->propertyService
-                ->setParamsSearch(['search' => 'type one'])
+                ->setParamsSearch(['search' => Str::upper('exemplo especifico')])
                 ->search()
                 ->pluck('id')
                 ->toArray()
         );
+        // Test with string in Type and Subtype
+        // $this->assertEqualsCanonicalizing(
+        //     array_merge(
+        //         $propertiesCreateWithType->pluck('id')->toArray(),
+        //         $propertiesCreateWithTypeAndSubType->pluck('id')->toArray(),
+        //     ),
+        //     array_merge(
+        //         $this->propertyService
+        //             ->setParamsSearch(['search' => 'exemplo especi'])
+        //             ->search()
+        //             ->pluck('id')
+        //             ->toArray()
+        //     )
+        // );
     }
 }
