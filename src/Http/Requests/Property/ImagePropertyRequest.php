@@ -9,10 +9,10 @@ class ImagePropertyRequest extends FormRequest
     public function rules()
     {
         return [
-            'alt' => 'nullable|max:255',
-            'images' => 'required',
-            'images.*' => 'mimes:jpeg,jpg,png|max:10240',
-            'property_id' => 'required|uuid|exists:properties,id',
+            'alt' => ['nullable', 'max:255'],
+            'images' => ['required'],
+            'images.*' => ['mimes:jpeg,jpg,png', 'max:' . config('realestatelaravel.filesystem.max_upload_size')],
+            'property_id' => ['required', 'uuid', 'exists:properties,id'],
         ];
     }
 
