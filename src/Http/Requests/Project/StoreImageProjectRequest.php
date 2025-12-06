@@ -16,15 +16,15 @@ class StoreImageProjectRequest extends FormRequest
     public function rules()
     {
         return [
-            'project_id' => 'bail|required|uuid|exists:projects,id',
-            'alt' => 'nullable|max:255',
-            'images' => 'required|array',
-            'images.*.alt' => 'nullable|max:255',
-            'images.*.image' => 'required|image|mimes:' . self::MIMES . '|max:10240',
-            'images.*.title' => 'nullable|max:255',
-            'images.*.description' => 'nullable|max:255',
-            'images.*.author' => 'nullable|max:255',
-            'images.*' => 'array',
+            'project_id' => ['bail', 'required', 'uuid', 'exists:projects,id'],
+            'alt' => ['nullable', 'max:255'],
+            'images' => ['required', 'array'],
+            'images.*.alt' => ['nullable', 'max:255'],
+            'images.*.image' => ['required', 'image', 'mimes:' . self::MIMES, 'max:10240'],
+            'images.*.title' => ['nullable', 'max:255'],
+            'images.*.description' => ['nullable', 'max:255'],
+            'images.*.author' => ['nullable', 'max:255'],
+            'images.*' => ['array'],
         ];
     }
 

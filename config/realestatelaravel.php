@@ -41,6 +41,7 @@ return [
                 'optmize' => env('RE_OPTMIZE_PROJECT', true),
             ],
         ],
+        'max_upload_size' => env('RE_MAX_UPLOAD_SIZE', '10240'),
     ],
     /**
      *  When `use_template` is true, it may be necessary to have a url to go
