@@ -112,6 +112,7 @@ export default {
             });
           }
         });
+      e.target.value = "";
     },
     dataRequest(file) {
       let dataForm = new FormData();

@@ -250,6 +250,7 @@ export default {
       this.loadingFiles = true;
       await this.setImages(files);
       this.loadingFiles = false;
+      e.target.value = "";
     },
     async setImages(files) {
       const errors = {};

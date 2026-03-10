@@ -13,11 +13,10 @@ class ImagePropertyObserver
 
     public function deleting(ImageProperty $imageProperty)
     {
-        Storage::disk(ConfigHelper::get('filesystem.disk'))
-            ->delete($imageProperty->way);
+        $disk = Storage::disk(ConfigHelper::get('filesystem.disk'));
+        $disk->delete($imageProperty->way);
         if ($imageProperty->thumbnail) {
-            Storage::disk(ConfigHelper::get('filesystem.disk'))
-                ->delete($imageProperty->thumbnail);
+            $disk->delete($imageProperty->thumbnail);
         }
     }
 

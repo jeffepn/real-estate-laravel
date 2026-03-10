@@ -111,11 +111,10 @@ class ImagePropertyController extends Controller
         $updated = $imageProperty->update($data);
 
         if ($updated) {
-            Storage::disk(ConfigHelper::get('filesystem.disk'))
-                ->delete($wayOld);
+            $disk = Storage::disk(ConfigHelper::get('filesystem.disk'));
+            $disk->delete($wayOld);
             if ($thumbnailOld) {
-                Storage::disk(ConfigHelper::get('filesystem.disk'))
-                    ->delete($thumbnailOld);
+                $disk->delete($thumbnailOld);
             }
         }
 

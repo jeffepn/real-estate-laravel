@@ -135,6 +135,7 @@ export default {
       this.loadingFiles = true;
       await this.setImage(files);
       this.loadingFiles = false;
+      e.target.value = "";
     },
     async setImage(files) {
       let dataForm = new FormData();

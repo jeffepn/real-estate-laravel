@@ -18,6 +18,7 @@ class RealEstateServiceProvider extends ServiceProvider
 {
     protected $commands = [
         'Jeffpereira\RealEstate\Console\Commands\Install',
+        'Jeffpereira\RealEstate\Console\Commands\CheckWebp',
     ];
 
     /**

@@ -143,6 +143,7 @@ export default {
         return;
       }
       this.form.data.image = e.target.files[0];
+      e.target.value = "";
     },
     initialiseData() {
       if (this.banner) {

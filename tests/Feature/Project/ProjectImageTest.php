@@ -7,10 +7,12 @@ use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Http\Response;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Jeffpereira\RealEstate\Models\Project\ImageProject;
 use Jeffpereira\RealEstate\Models\Project\Project;
 use Jeffpereira\RealEstate\Tests\TestCase;
+use Jeffpereira\RealEstate\Utilities\Helpers\ConfigHelper;
 use Jeffpereira\RealEstate\Utilities\Terminologies;
 
 class ProjectImageTest extends TestCase
@@ -62,6 +64,7 @@ class ProjectImageTest extends TestCase
      * @group image_project
      * @group image_project-store
      * @group store
+     * @group image_project-webp
      */
     public function storeWithSuccess()
     {
@@ -80,6 +83,11 @@ class ProjectImageTest extends TestCase
         );
 
         $response->assertStatus(Response::HTTP_OK);
+
+        $imageProject = ImageProject::with('image')->first();
+        $extension = function_exists('imagewebp') ? 'webp' : 'jpg';
+        $this->assertStringEndsWith('.' . $extension, $imageProject->image->way);
+        $this->assertStringEndsWith('.' . $extension, $imageProject->image->thumbnail);
         $response->assertJsonStructure(self::FORMAT_RESOURCE_INDEX);
         $project = Project::first();
 
@@ -133,6 +141,36 @@ class ProjectImageTest extends TestCase
     /**
      * @test
      * @group image_project
+     * @group image_project-store
+     * @group image_project-output-format
+     */
+    public function storeRespectsOutputFormatConfigPng()
+    {
+        config()->set('realestatelaravel.image_processing.output_format', 'png');
+
+        $project = factory(Project::class)->create();
+        $response = $this->postJson(
+            route('jp_realestate.api.image_project.store'),
+            [
+                'project_id' => $project->id,
+                'images' => [
+                    [
+                        'image' => UploadedFile::fake()->image('avatar.jpg', 400, 400)->size(100),
+                        'alt' => 'teste',
+                    ],
+                ],
+            ]
+        );
+
+        $response->assertStatus(Response::HTTP_OK);
+        $imageProject = ImageProject::with('image')->first();
+        $this->assertStringEndsWith('.png', $imageProject->image->way);
+        $this->assertStringEndsWith('.png', $imageProject->image->thumbnail);
+    }
+
+    /**
+     * @test
+     * @group image_project
      * @group image_project-validation
      * @group validation
      */
@@ -171,5 +209,11 @@ class ProjectImageTest extends TestCase
 
             $response->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY);
         }
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Storage::fake(ConfigHelper::get('filesystem.disk'));
     }
 }
